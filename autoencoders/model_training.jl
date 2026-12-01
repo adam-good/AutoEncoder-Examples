@@ -14,7 +14,7 @@ struct ModelTrainer
     model::Flux.Chain   # TODO: Generalize
     opt_state           # TODO: Figure out a type for this
 end
-ModelTrainer(model::Model, opt::Optimisers.AbstractRule=DEFAULT_OPT) = ModelTrainer(
+ModelTrainer(model::Model, opt::Optimisers.AbstractRule = DEFAULT_OPT) = ModelTrainer(
     model.inner,
     Flux.setup(opt, model.inner) # TODO: This won't work if we expand past Flux
 )
@@ -25,33 +25,33 @@ function update!(trainer, x, y)
         Losses.logitcrossentropy(m(x), y)
     end
     Flux.update!(trainer.opt_state, trainer.model, grads[1])
-    loss
+    return loss
 end
 
-function train!(trainer, dataloader, epochs; callbacks=Dict())
+function train!(trainer, dataloader, epochs; callbacks = Dict())
     losses = []
     cbs = []
     @showprogress for _ in 1:epochs
         counter = 0
         batch_loss = 0
-        for (x,y) in dataloader
+        for (x, y) in dataloader
             loss = update!(trainer, x, y)
             batch_loss += loss
             counter += 1
         end
         batch_loss /= counter
-        cb = Dict(key => fn() for (key,fn) in callbacks)
+        cb = Dict(key => fn() for (key, fn) in callbacks)
         push!(losses, batch_loss)
         push!(cbs, cb)
     end
-    losses, cbs
+    return losses, cbs
 end
 
-function validate(model, x, y; metrics::Dict{Symbol,Function}=Metrics.DEFAULT_METRICS)
+function validate(model, x, y; metrics::Dict{Symbol, Function} = Metrics.DEFAULT_METRICS)
     y_pred = model(x) |> softmax |> predict
     conf_mat = MLMetrics.confusion_matrix(y_pred, y)
 
-    Dict(metric => fn(conf_mat) for (metric, fn) = metrics)
+    return Dict(metric => fn(conf_mat) for (metric, fn) in metrics)
 
 end
 

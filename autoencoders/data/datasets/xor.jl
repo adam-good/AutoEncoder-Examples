@@ -1,4 +1,3 @@
-
 using Plots
 using Flux
 
@@ -29,27 +28,31 @@ features(x::XorDatasample)::Matrix{Float32} = x.features
 targets(x::XorDatasample)::Vector{Symbol} = x.targets
 targets(x::XorDatasample)::Vector{Bool} = map(s -> CLASS_MAP[s], x.targets)
 
-function sample(::XorDataset, N::Integer=1000)::XorDatasample
+function sample(::XorDataset, N::Integer = 1000)::XorDatasample
     data = rand(Float32, 2, N)
-    XorDatasample(
+    return XorDatasample(
         N, data,
-        [CLASS_MAP[xor2d(col[1], col[2])]
-         for col in eachcol(data)]
+        [
+            CLASS_MAP[xor2d(col[1], col[2])]
+                for col in eachcol(data)
+        ]
     )
 end
 
 function DataLoader(data::XorDatasample)::Flux.DataLoader
-    Flux.DataLoader(
+    return Flux.DataLoader(
         (data.features, Flux.onehotbatch(data.targets, XOR_CLASS_SYMBOLS)),
-        batchsize=64, shuffle=true
+        batchsize = 64, shuffle = true
     )
 end
 
-function plot_data(data::XorDatasample, z=nothing)
+function plot_data(data::XorDatasample, z = nothing)
     color = z === nothing ? nothing : get(cgrad(:heat), z)
     x, y = eachrow(features(data))
-    scatter(x, y, marker_z=z,
-        color=color,
-        xlims=(0, 1),
-        ylims=(0, 1))
+    return scatter(
+        x, y, marker_z = z,
+        color = color,
+        xlims = (0, 1),
+        ylims = (0, 1)
+    )
 end

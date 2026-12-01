@@ -1,4 +1,4 @@
-sinusoid(A::Number, ω::Number, ϕ::Number, t::Number) = A*sin(ω*t + ϕ)
+sinusoid(A::Number, ω::Number, ϕ::Number, t::Number) = A * sin(ω * t + ϕ)
 
 struct SinusoidDataset <: Dataset
     metadata::DatasetMetadata
@@ -7,7 +7,7 @@ struct SinusoidDataset <: Dataset
     phase::Number
 end
 SinusoidDataset(amplitude, angular_freq, phase)::SinusoidDataset = SinusoidDataset(
-DatasetMetadata("Sinusoid", [Float32], [Float32]),
+    DatasetMetadata("Sinusoid", [Float32], [Float32]),
     amplitude, angular_freq, phase
 )
 
@@ -20,9 +20,9 @@ length(x::SinusoidDataSample)::Integer = x.N
 features(x::SinusoidDataSample)::Vector{Float32} = x.features
 targets(x::SinusoidDataSample)::Vector{Float32} = x.targets
 
-function sample(D::SinusoidDataset, N::Integer=1000)::SinusoidDataSample
+function sample(D::SinusoidDataset, N::Integer = 1000)::SinusoidDataSample
     data = rand(Float32, N) .* 2π
-    SinusoidDataSample(
+    return SinusoidDataSample(
         N, data,
         map(t -> sinusoid(D.amplitude, D.ang_freq, D.phase, t), data)
     )
@@ -30,6 +30,6 @@ end
 
 export plot_data
 function plot_data(data::SinusoidDataSample)
-    x,y = features(data), targets(data)
-    scatter(x,y, xlims=(0,2π))
+    x, y = features(data), targets(data)
+    return scatter(x, y, xlims = (0, 2π))
 end
