@@ -1,8 +1,8 @@
 #  My Environment
 .vscode/
-data/
+data_cache/
 output/
-models/
+saved_models/
 .DS_Store
 
 # Byte-compiled / optimized / DLL files
@@ -134,3 +134,6 @@ dmypy.json
 
 # Pyre type checker
 .pyre/
+
+# Juila Local Pkgs
+juliapkgs/
