@@ -1,0 +1,26 @@
+{
+    "name": "Julia Dev",
+    "build": {
+        "dockerfile": "Dockerfile",
+        "args": {
+            "JULIA_VERSION": "1.13.4"
+        }
+    },
+    "remoteUser": "dev",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "julialang.language-julia",
+                "ms-vscode.cpptools"
+            ],
+            "settings": {
+                "julia.numThreads": "auto",
+                "terminal.integrated.defaultProfile.linux": "bash"
+            }
+        }
+    },
+    "postCreateCommand": "julia --version",
+    "mounts": [
+        "source=julia-depot,target=/opt/julia-depot,type=volume"
+    ]
+}
