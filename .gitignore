@@ -137,3 +137,5 @@ dmypy.json
 
 # Juila Local Pkgs
 juliapkgs/
+
+julia-depot/
